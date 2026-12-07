@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08091d"><title>REDX VIP | Panel Store</title>
+<style>
+:root{--bg:#08091d;--panel:#10132c;--line:#252c58;--blue:#168cff;--cyan:#26d7ff;--muted:#9ca8c7;--white:#f5f8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;padding-bottom:78px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #1d2448;background:#0b0d23;position:sticky;top:0;z-index:5}
+.brand{font-size:25px;font-weight:950;letter-spacing:-1px;color:#eaf7ff;text-shadow:0 0 16px #168cff}.brand span{color:var(--cyan)}.vip{font-size:10px;color:#aab9db;letter-spacing:3px;margin-top:2px}
+.profile{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#14234b;border:1px solid #2876c9;color:#55d9ff;font-weight:800}
+.wrap{max-width:980px;margin:auto;padding:18px 14px 30px}.hero{border:1px solid #244b8a;border-radius:17px;padding:22px 18px;background:radial-gradient(ellipse at 85% 15%,#124a88 0,transparent 42%),linear-gradient(120deg,#10142f,#101d42 65%,#10132c);position:relative;overflow:hidden;margin-bottom:24px}.hero:after{content:'✦';position:absolute;right:20px;top:8px;font-size:95px;color:#2abaff;opacity:.14}.eyebrow{font-size:10px;letter-spacing:3px;color:#55d8ff;font-weight:800}.hero h1{font-size:clamp(27px,6vw,42px);margin:9px 0 6px;line-height:1.05}.hero h1 b{color:#36caff}.hero p{margin:0;color:#b9c7e6;font-size:13px}.status{display:inline-flex;align-items:center;gap:7px;margin-top:15px;font-size:11px;color:#b9f4d0}.dot{width:7px;height:7px;background:#39e68c;border-radius:50%;box-shadow:0 0 10px #39e68c}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 0 13px}.section-head h2{font-size:15px;margin:0;font-weight:800}.section-head h2:before{content:'';display:inline-block;width:4px;height:17px;background:#258dff;border-radius:4px;margin-right:9px;vertical-align:-4px}.section-head small{color:#8998bd;font-size:11px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;border:1px solid #27335f;background:#11152f;color:#b8c5e2;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700}.tab.active{background:linear-gradient(135deg,#0878df,#12a9f4);border-color:#35bfff;color:white;box-shadow:0 5px 18px #0878df44}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{overflow:hidden;border:1px solid #303c70;border-radius:14px;background:#10132d;cursor:pointer;transition:.18s}.card:active{transform:scale(.98)}.art{height:132px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,#43caff 0,#0877d5 36%,#16449e 67%,#eaf5ff 68%,#dfeaff 100%);color:#07152f;overflow:hidden}.art:before,.art:after{content:'';position:absolute;width:180%;height:40px;background:#fff;opacity:.15;transform:rotate(-22deg)}.art:after{transform:rotate(22deg);top:75%}.art .symbol{font-size:48px;filter:drop-shadow(0 5px 2px #001b4c55);z-index:1}.art .tag{position:absolute;top:9px;left:9px;border-radius:5px;background:#f7fbff;color:#1473c5;font-size:8px;font-weight:900;padding:4px 6px;z-index:2}.art .shine{position:absolute;right:12px;top:9px;color:#fff;font-size:23px;opacity:.8}.card-info{padding:11px 10px 12px;text-align:center}.card-info h3{font-size:13px;margin:0 0 5px}.price{font-size:11px;color:#5bd7ff;font-weight:800}.empty{padding:26px;text-align:center;border:1px dashed #33416d;border-radius:12px;color:#aab8d7;font-size:13px;grid-column:1/-1}
+footer{margin-top:32px;border-top:1px solid #1d254b;padding:22px 4px;color:#8795b7;font-size:12px}.footbrand{font-size:22px;font-weight:950;color:#eaf7ff}.footbrand span{color:#32caff}.contact{margin-top:13px;display:flex;gap:10px;flex-wrap:wrap}.contact a{color:#c9eaff;text-decoration:none;background:#111a3b;border:1px solid #263b70;padding:10px 13px;border-radius:9px}
+.nav{position:fixed;bottom:0;left:0;right:0;height:68px;background:#10132aeF;backdrop-filter:blur(12px);border-top:1px solid #27335c;display:flex;justify-content:space-around;align-items:center;z-index:6}.nav a{text-decoration:none;color:#8795b7;font-size:10px;text-align:center;min-width:54px}.nav a strong{display:block;font-size:19px;margin-bottom:2px;color:#b8c7e7}.nav a.current,.nav a.current strong{color:#45c8ff}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:14px}.modal.show{display:flex}.sheet{width:min(100%,480px);background:#111630;border:1px solid #334779;border-radius:18px;padding:20px;box-shadow:0 15px 50px #0009}.sheet-top{display:flex;justify-content:space-between;align-items:center}.sheet h3{margin:0;font-size:19px}.close{background:#20294c;border:0;color:white;border-radius:8px;padding:8px 11px;font-size:18px}.sheet p{color:#aab8d8;font-size:13px;line-height:1.5}.order{display:block;text-align:center;text-decoration:none;background:linear-gradient(90deg,#0878df,#13a9ef);color:white;padding:13px;border-radius:10px;font-weight:800;font-size:13px;margin-top:14px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:165px}.wrap{padding-top:25px}}
+</style></head>
+<body>
+<header><div><div class="brand">RED<span>X</span> VIP</div><div class="vip">PANEL STORE</div></div><div class="profile" title="Admin Redwan">R</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">WELCOME TO REDX VIP</div><h1>YOUR PANEL.<br><b>YOUR CHOICE.</b></h1><p>Browse available Free Fire panel categories.</p><div class="status"><i class="dot"></i> Store demo is online</div></section>
+<div class="section-head"><h2>Panel Categories</h2><small id="count">6 categories</small></div>
+<div class="tabs" id="tabs"></div>
+<div class="section-head"><h2 id="listTitle">All Panels</h2><small>Tap a panel for details</small></div>
+<div class="grid" id="grid"></div>
+<footer><div class="footbrand">RED<span>X</span> VIP</div><p>Free Fire panel catalogue. Contact the admin for availability, pricing and support.</p><div class="contact"><a id="tgLink" href="#" target="_blank">✈ Telegram Support</a><a id="waLink" href="#" target="_blank">WhatsApp Support</a></div><p>© 2026 REDX VIP. All rights reserved.</p></footer>
+</main>
+<nav class="nav"><a class="current" href="#top"><strong>⌂</strong>Home</a><a href="#categories"><strong>▦</strong>Panels</a><a href="#support"><strong>◉</strong>Support</a><a href="#top"><strong>♙</strong>Profile</a></nav>
+<div class="modal" id="modal"><div class="sheet"><div class="sheet-top"><h3 id="modalTitle">Panel</h3><button class="close" id="close">×</button></div><p id="modalText"></p><div style="font-size:12px;color:#56d5ff;font-weight:800" id="modalPrice">Contact admin for price</div><a class="order" id="orderLink" href="#" target="_blank">Contact Admin to Order</a></div></div>
+<script>
+// ===== REDX VIP CUSTOMIZATION =====
+// Telegram username (without @)
+const TELEGRAM_USERNAME='jerry_1827';
+// Optional WhatsApp number with country code, digits only. Leave blank to hide WhatsApp.
+const WHATSAPP_NUMBER='';
+// Admin display name
+const ADMIN_NAME='Redwan';
+
+// Add as many panels as you want.
+// Copy an item and edit name, cat, symbol, price and desc.
+// A new category tab appears automatically when you enter a new cat name.
+const panels=[
+ {name:'VIP Panel',cat:'VIP Panel',symbol:'👑',price:'Contact for price',desc:'Ask Redwan on Telegram for details and availability.'},
+ {name:'Premium Panel',cat:'Premium Panel',symbol:'💎',price:'Contact for price',desc:'Ask Redwan on Telegram for details and availability.'}
+];
+
+// Categories are generated automatically from the panel list.
+const categories=[
+ {name:'All Panels',icon:'✦'},
+ ...[...new Set(panels.map(p=>p.cat))].map((name,i)=>({
+   name,
+   icon:['👑','💎','🎯','⚡','🔥','✦'][i%6]
+ }))
+];
+let active='All Panels';
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
+function renderTabs(){tabs.innerHTML=categories.map(c=>`<button class="tab ${active===c.name?'active':''}" data-cat="${c.name}">${c.icon} ${c.name}</button>`).join('');tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{active=b.dataset.cat;render()})}
+function renderGrid(){const shown=active==='All Panels'?panels:panels.filter(p=>p.cat===active);document.getElementById('listTitle').textContent=active;document.getElementById('count').textContent=shown.length+' panels';grid.innerHTML=shown.length?shown.map((p,i)=>`<article class="card" data-index="${panels.indexOf(p)}"><div class="art"><span class="tag">REDX VIP</span><span class="shine">✦</span><div class="symbol">${p.symbol}</div></div><div class="card-info"><h3>${p.name}</h3><div class="price">${p.price}</div></div></article>`).join(''):'<div class="empty">No panels in this category yet.</div>';grid.querySelectorAll('.card').forEach(card=>card.onclick=()=>openPanel(panels[+card.dataset.index]))}
+function render(){renderTabs();renderGrid()}
+function openPanel(p){document.getElementById('modalTitle').textContent=p.name;document.getElementById('modalText').textContent=p.desc;document.getElementById('modalPrice').textContent=p.price;const order=document.getElementById('orderLink');order.href=TELEGRAM_USERNAME!=='YOUR_TELEGRAM_USERNAME'?'https://t.me/'+TELEGRAM_USERNAME:'#';order.textContent=TELEGRAM_USERNAME!=='YOUR_TELEGRAM_USERNAME'?'Message Admin on Telegram':'Add your Telegram username in the HTML first';document.getElementById('modal').classList.add('show')}
+document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('show');document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')};
+if(TELEGRAM_USERNAME)document.getElementById('tgLink').href='https://t.me/'+TELEGRAM_USERNAME;
+document.querySelector('footer p').innerHTML='Admin: <strong style="color:#dcecff">'+ADMIN_NAME+'</strong><br>Free Fire panel catalogue. Contact the admin for availability, pricing and support.';
+if(WHATSAPP_NUMBER)document.getElementById('waLink').href='https://wa.me/'+WHATSAPP_NUMBER;else document.getElementById('waLink').style.display='none';
+render();
+</script></body></html>
